@@ -19,6 +19,7 @@ function MainLayout({ children }) {
                     "/media/zapateria.jpeg",
                     "/media/piloto.jpeg",
                     "/media/eventos.jpeg",
+                    "/media/cabañas.jpeg",
                     "/media/obras.jpeg",
                     "/media/torres.jpeg",
                     "/media/carnes_asadas.jpeg"
