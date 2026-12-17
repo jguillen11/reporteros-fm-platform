@@ -1,69 +1,42 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 
-export default function AdBanner({ images = [], interval = 3500 }) {
+export default function AdBanner({ images = [], secondsPerImage = 7 }) {
+    if (images.length === 0) return null;
 
-    const banners = images; // ya no limitamos a 5
-    const containerRef = useRef(null);
-
-    useEffect(() => {
-        const container = containerRef.current;
-        if (!container || banners.length === 0) return;
-
-        let index = 0;
-
-        const autoScroll = setInterval(() => {
-            // Solo auto-scroll en móvil
-            if (window.innerWidth >= 768) return;
-
-            index = (index + 1) % banners.length;
-
-            container.scrollTo({
-                left: container.clientWidth * index,
-                behavior: "smooth",
-            });
-        }, interval);
-
-        return () => clearInterval(autoScroll);
-    }, [banners.length, interval]);
+    // Se duplica la lista para que el loop sea continuo
+    const loop = [...images, ...images];
 
     return (
-        <section className="w-full bg-gray-100 border-y border-gray-300">
-            <div className="max-w-7xl mx-auto px-4 py-3">
+        <section className="w-full overflow-hidden bg-gray-50 border-y border-gray-200">
+            <style>{`
+                @keyframes ad-marquee {
+                    from { transform: translateX(0); }
+                    to   { transform: translateX(-50%); }
+                }
+                .ad-track { animation: ad-marquee var(--dur) linear infinite; }
+                .ad-wrap:hover .ad-track { animation-play-state: paused; }
+                @media (prefers-reduced-motion: reduce) {
+                    .ad-track { animation: none; }
+                }
+            `}</style>
 
-                {/* MÓVIL: carrusel | DESKTOP: grid dinámico */}
+            <div
+                className="ad-wrap w-full py-5 md:py-6
+                           [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
+            >
                 <div
-                    ref={containerRef}
-                    className="
-                        flex md:grid
-                        md:grid-flow-col
-                        md:auto-cols-fr
-                        gap-4
-                        overflow-x-auto md:overflow-visible
-                        snap-x snap-mandatory
-                        scrollbar-hide
-                    "
+                    className="ad-track flex w-max items-center"
+                    style={{ "--dur": `${images.length * secondsPerImage}s` }}
                 >
-                    {banners.map((img, index) => (
-                        <div
-                            key={index}
-                            className="
-                                flex-shrink-0 md:flex-shrink
-                                w-full md:w-auto
-                                h-[180px]
-                                flex items-center justify-center
-                                px-2
-                                snap-center
-                            "
-                        >
-                            <img
-                                src={img}
-                                alt={`Publicidad ${index + 1}`}
-                                className="max-h-full max-w-full object-contain"
-                            />
-                        </div>
+                    {loop.map((img, i) => (
+                        <img
+                            key={i}
+                            src={img}
+                            alt={`Publicidad ${(i % images.length) + 1}`}
+                            className="h-[90px] sm:h-[120px] lg:h-[150px] w-auto object-contain pr-8 md:pr-14 shrink-0"
+                        />
                     ))}
                 </div>
-
             </div>
         </section>
     );
