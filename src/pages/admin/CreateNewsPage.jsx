@@ -94,7 +94,7 @@ export default function CreateNewsPage() {
         cloudData.append("upload_preset", "reporterosenfm");
 
         const res = await fetch(
-            "https://api.cloudinary.com/v1_1/devyv3g2n/image/upload",
+            "https://api.cloudinary.com/v1_1/nxdsdcgc/image/upload",
             { method: "POST", body: cloudData }
         );
         if (!res.ok) throw new Error("Error al subir imagen a Cloudinary");

@@ -16,7 +16,7 @@ function MainLayout({ children }) {
 
             <AdBanner
                 images={[
-                    "/media/cabañas.jpeg",
+                    "/media/cabanas.jpeg",
                     "/media/zapateria.jpeg",
                     "/media/piloto.jpeg",
                     "/media/eventos.jpeg",
