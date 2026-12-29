@@ -12,6 +12,7 @@ import SurSurestePage from "./pages/SurSurestePage";
 import NacionalesPage from "./pages/NacionalesPage";
 import CulturaPage from "./pages/CulturaPage";
 import TonilaJaliscoPage from "./pages/TonilaJaliscoPage";
+import ArticlePage from "./pages/ArticlePage";
 
 // Rutas de Administración
 import LoginPage from "./pages/admin/LoginPage";
@@ -28,6 +29,7 @@ function App() {
             {/* PÚBLICAS */}
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/noticia/:id" element={<ArticlePage />} />
             <Route path="/info" element={<InfoPage />} />
             <Route path="/municipios" element={<MunicipiosPage />} />
             <Route path="/estados" element={<EstadosPage />} />
